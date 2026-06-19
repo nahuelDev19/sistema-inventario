@@ -9,6 +9,8 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Repository
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
@@ -28,14 +30,14 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
 
     @Query("""
-SELECT p
-FROM Producto p
-JOIN FETCH p.categoria
-WHERE p.activo = true
-AND (CAST(:nombre AS string) IS NULL OR LOWER(p.nombre) LIKE CONCAT('%', LOWER(CAST(:nombre AS string)), '%'))
-AND (:categoriaId IS NULL OR p.categoria.id = :categoriaId)
-AND (:precioMin IS NULL OR p.precio >= :precioMin)
-AND (:precioMax IS NULL OR p.precio <= :precioMax)
+    SELECT p
+    FROM Producto p
+    JOIN FETCH p.categoria
+    WHERE p.activo = true
+    AND (CAST(:nombre AS string) IS NULL OR LOWER(p.nombre) LIKE CONCAT('%', LOWER(CAST(:nombre AS string)), '%'))
+    AND (:categoriaId IS NULL OR p.categoria.id = :categoriaId)
+    AND (:precioMin IS NULL OR p.precio >= :precioMin)
+    AND (:precioMax IS NULL OR p.precio <= :precioMax)
 """)
     Page<Producto> buscarConFiltros(
             @Param("nombre") String nombre,
@@ -44,4 +46,13 @@ AND (:precioMax IS NULL OR p.precio <= :precioMax)
             @Param("precioMax") BigDecimal precioMax,
             Pageable pageable
     );
+
+
+    @Query("""
+            SELECT p FROM Producto p WHERE p.fechaEliminacion <= :fechaEliminacion
+            """)
+    List<Producto> findProductosEliminados(
+            @Param("fechaEliminacion") LocalDateTime fechaEliminacion
+    );
+
 }

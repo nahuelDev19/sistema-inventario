@@ -12,6 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Service
 public class ProductoService {
@@ -60,6 +61,7 @@ public class ProductoService {
 
         // completar (aplicar el borrado logico: marcar como inactivo y guardar)
         producto.setActivo(false);
+        producto.setFechaEliminacion(LocalDateTime.now());
         productoRepository.save(producto);
     }
 }

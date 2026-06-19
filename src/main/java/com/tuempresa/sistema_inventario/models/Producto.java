@@ -3,6 +3,8 @@ package com.tuempresa.sistema_inventario.models;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "productos")
@@ -22,6 +24,10 @@ public class Producto {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
+
+    private LocalDateTime fechaEliminacion;
+    private Boolean eliminadoPermanente= false;
+
 
     public Long getId() {
         return id;
@@ -77,5 +83,21 @@ public class Producto {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+
+    public LocalDateTime getFechaEliminacion() {
+        return fechaEliminacion;
+    }
+
+    public void setFechaEliminacion(LocalDateTime fechaEliminacion) {
+        this.fechaEliminacion = fechaEliminacion;
+    }
+
+    public Boolean getEliminadoPermanente() {
+        return eliminadoPermanente;
+    }
+
+    public void setEliminadoPermanente(Boolean eliminadoPermanente) {
+        this.eliminadoPermanente = eliminadoPermanente;
     }
 }
