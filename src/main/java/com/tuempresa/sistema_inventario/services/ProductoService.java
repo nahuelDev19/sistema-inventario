@@ -1,6 +1,8 @@
 package com.tuempresa.sistema_inventario.services;
 
 import com.tuempresa.sistema_inventario.dtos.ProductoDTO;
+import com.tuempresa.sistema_inventario.errors.RecursoNoEncontradoException;
+import com.tuempresa.sistema_inventario.errors.ReglaNegocioException;
 import com.tuempresa.sistema_inventario.models.Categoria;
 import com.tuempresa.sistema_inventario.models.Producto;
 import com.tuempresa.sistema_inventario.repositorys.CategoriaRepository;
@@ -30,6 +32,10 @@ public class ProductoService {
                                     BigDecimal precioMin, BigDecimal precioMax,
                                     int page, int size, String sortBy, String direction) {
 
+        if(precioMin.compareTo(precioMax)>0){
+            throw new ReglaNegocioException("El precio mínimo no puede ser mayor al precio maximo");
+        }
+
         Sort sort = direction.equalsIgnoreCase("desc")? Sort.by(sortBy) : Sort.by(sortBy).ascending();
 
                 Pageable pageable = PageRequest.of(page,size,sort);
@@ -42,8 +48,15 @@ public class ProductoService {
 
     public ProductoDTO crear(Long categoriaId, String nombre, String descripcion,
                              BigDecimal precio, Integer stock) {
+        if( precio==null ||precio.compareTo(BigDecimal.ZERO)<=0){
+            throw new ReglaNegocioException("El precio del producto debe ser mayor a cero.");
+        }
+        if(stock==null || stock<0 ){
+            throw new ReglaNegocioException("El stock no puede ser negativo.");
+        }
+
         Categoria categoria = categoriaRepository.findById(categoriaId)
-                .orElseThrow(() -> new RuntimeException("Categoria no encontrada"));
+                .orElseThrow(() -> new RecursoNoEncontradoException("Categoria no encontrada"));
 
         Producto producto = new Producto();
         producto.setNombre(nombre);
@@ -57,7 +70,7 @@ public class ProductoService {
 
     public void eliminar(Long id) {
         Producto producto = productoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+                .orElseThrow(() -> new RecursoNoEncontradoException("Producto no encontrado"));
 
         // completar (aplicar el borrado logico: marcar como inactivo y guardar)
         producto.setActivo(false);

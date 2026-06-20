@@ -1,12 +1,28 @@
 package com.tuempresa.sistema_inventario.dtos;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.math.BigDecimal;
 
 public class ProductoRequest {
+
+
+
+    @NotNull
     private Long categoriaId;
+    @NotNull
+    @NotBlank
     private String nombre;
+    @NotBlank
     private String descripcion;
+    @NotNull
+    @DecimalMin("0.0")
     private BigDecimal precio;
+    @NotNull
+    @Min(0)
     private Integer stock;
 
     public Long getCategoriaId() {
