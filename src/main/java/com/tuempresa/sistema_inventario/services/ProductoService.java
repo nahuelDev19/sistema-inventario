@@ -50,6 +50,7 @@ public class ProductoService {
                              BigDecimal precio, Integer stock) {
         if( precio==null ||precio.compareTo(BigDecimal.ZERO)<=0){
             throw new ReglaNegocioException("El precio del producto debe ser mayor a cero.");
+            //validadorException(exeption,"El precio del producto debe ser mayor a cero.");
         }
         if(stock==null || stock<0 ){
             throw new ReglaNegocioException("El stock no puede ser negativo.");

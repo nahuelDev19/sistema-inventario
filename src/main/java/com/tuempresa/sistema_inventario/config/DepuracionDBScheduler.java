@@ -21,8 +21,9 @@ public class DepuracionDBScheduler {
     public void limpiezaDb(){
         List<Producto> productos= productoRepository.findProductosEliminados( LocalDateTime.now().minusMinutes(5));
         productos.forEach(producto -> {
-            producto.setEliminadoPermanente(true);
-            productoRepository.save(producto);
+            //producto.setEliminadoPermanente(true);
+            //productoRepository.save(producto);
+            productoRepository.delete(producto);
             System.out.println("producto eliminado: "+ producto.getNombre() );
         });
     }
