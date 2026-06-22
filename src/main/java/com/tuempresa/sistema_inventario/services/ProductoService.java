@@ -50,7 +50,6 @@ public class ProductoService {
                              BigDecimal precio, Integer stock) {
         if( precio==null ||precio.compareTo(BigDecimal.ZERO)<=0){
             throw new ReglaNegocioException("El precio del producto debe ser mayor a cero.");
-            //validadorException(exeption,"El precio del producto debe ser mayor a cero.");
         }
         if(stock==null || stock<0 ){
             throw new ReglaNegocioException("El stock no puede ser negativo.");
@@ -73,7 +72,6 @@ public class ProductoService {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Producto no encontrado"));
 
-        // completar (aplicar el borrado logico: marcar como inactivo y guardar)
         producto.setActivo(false);
         producto.setFechaEliminacion(LocalDateTime.now());
         productoRepository.save(producto);
