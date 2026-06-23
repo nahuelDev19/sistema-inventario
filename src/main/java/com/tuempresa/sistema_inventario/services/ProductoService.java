@@ -32,11 +32,11 @@ public class ProductoService {
                                     BigDecimal precioMin, BigDecimal precioMax,
                                     int page, int size, String sortBy, String direction) {
 
-        if(precioMin.compareTo(precioMax)>0){
+        if(precioMin != null && precioMax != null && precioMin.compareTo(precioMax)>0){
             throw new ReglaNegocioException("El precio mínimo no puede ser mayor al precio maximo");
         }
 
-        Sort sort = direction.equalsIgnoreCase("desc")? Sort.by(sortBy) : Sort.by(sortBy).ascending();
+        Sort sort = "desc".equalsIgnoreCase(direction) ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
 
                 Pageable pageable = PageRequest.of(page,size,sort);
 
