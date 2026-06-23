@@ -31,15 +31,7 @@ public class CategoriaController {
     }
 }
 /*
--CategoriaControllere usa el CategoriaRepository directo desde el controller (sin service, sin DTO)
- y devuelve la entidad Categoria cruda, debería retornar un CategoriaDTO(para la response).
-El resto del proyecto sí usa service + DTO. Modifica eso para que quede consistente: CategoriaService + CategoriaDTO.
-Además el POST devuelve 200 OK cuando al crear debería ser 201 CREATED, y no valida nada (@RequestBody sin @Valid)
 
-
--Elimina el código comentado de todos lados, ya no nos sirve,
- también cualquier comentario redundante que describa qué hace algo que por el nombre ya es obvio qué hace,
- son muy chatgpt ese tipo de comentarios
 
 -Después inventate un nombre para la empresa o motivo de app así sustituís el nombre del package  com.tuempresa
 
