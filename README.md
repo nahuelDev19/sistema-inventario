@@ -113,14 +113,6 @@ La documentación de Swagger estará disponible en:
 http://localhost:8080/swagger-ui.html
 ```
 
-o, según la configuración del proyecto:
-
-```text
-http://localhost:8080/swagger-ui/index.html
-```
-
----
-
 ## Endpoints
 
 ### Categorías
