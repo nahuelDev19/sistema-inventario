@@ -30,12 +30,3 @@ public class CategoriaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(categoriaService.save(categoria));
     }
 }
-/*
-
-
--Después inventate un nombre para la empresa o motivo de app así sustituís el nombre del package  com.tuempresa
-
--Después investigá Logger log = LoggerFactory.getLogger(TareaProgramada.class);
- y usalo para tu cron en lugar de System.out.println. Es más profesional para entornos reales
- donde el proyecto ya está en prod para identificar mejor los logs
-*/
